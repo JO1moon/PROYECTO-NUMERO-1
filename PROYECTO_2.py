@@ -166,3 +166,42 @@ class Evaluacion:
             estado = "Alto" if promedio >= 60 else "Bajo"
             print(f"- {i}: Exámenes {califs['examenes']}, Tareas {califs['tareas']}, Promedio {promedio:.2f} ({estado})")
 
+# Menú principal
+while True:
+    print("--- Sistema de Gestión Escolar ---")
+    print("1. Registrar Estudiante")
+    print("2. Registrar Instructor")
+    print("3. Crear Curso")
+    print("4. Asignar Curso a Instructor")
+    print("5. Inscribir Estudiante a Curso")
+    print("6. Asignar Examen a Curso")
+    print("7. Asignar Tarea a Curso")
+    print("8. Calificar Estudiantes")
+    print("9. Generar Reporte")
+    print("10. Salir")
+
+    opcion = input("Seleccione una opción: ")
+
+    if opcion == "1":
+        Estudiante.ingresar_estudiante()
+    elif opcion == "2":
+        AsignarCurso.registrar_instructor()
+    elif opcion == "3":
+        AsignarCurso.crear_curso()
+    elif opcion == "4":
+        AsignarCurso.asignar_curso()
+    elif opcion == "5":
+        Estudiante.inscribir_estudiante()
+    elif opcion == "6":
+        Evaluacion.examen()
+    elif opcion == "7":
+        Evaluacion.tareas()
+    elif opcion == "8":
+        Evaluacion.calificacion()
+    elif opcion == "9":
+        Evaluacion.reporte()
+    elif opcion == "10":
+        print("Saliendo del sistema...")
+        break
+    else:
+        print("Opción no válida, intente de nuevo.")
