@@ -13,4 +13,38 @@ class Usuario:
         self.nombre = nombre
         self.codigo = codigo
 
+class Estudiante(Usuario):
+    def ingresar_estudiante():
+        while True:
+            nombre = input("Ingrese el nombre del estudiante: ")
+            codigo = input("Ingrese el código del estudiante: ")
+            if codigo in estudiantes.values():
+                print("El código ya está registrado para otro estudiante.")
+            else:
+                estudiantes[nombre] = codigo
+                print(f"Estudiante '{nombre}' registrado con código {codigo}.")
+            if input("¿Desea registrar otro estudiante? (s/n): ").strip().lower() != 's':
+                break
 
+    def inscribir_estudiante():
+        if not estudiantes or not cursos:
+            print("Debe registrar estudiantes y cursos antes.")
+            return
+
+        estudiante_list = list(estudiantes.keys())
+        print("Estudiantes disponibles:")
+        for i, nombre in enumerate(estudiante_list, start=1):
+            print(f"{i}. {nombre}")
+        numero_estudiante = int(input("Seleccione el número del estudiante: ")) - 1
+        nombre_estudiante = estudiante_list[numero_estudiante]
+
+        curso_list = list(cursos.keys())
+        print("Cursos disponibles:")
+        for i, nombre in enumerate(curso_list, start=1):
+            print(f"{i}. {nombre}")
+        numero_curso = int(input("Seleccione el número del curso: ")) - 1
+        curso_nombre = curso_list[numero_curso]
+
+        inscripciones.setdefault(curso_nombre, []).append(nombre_estudiante)
+        notas.setdefault(curso_nombre, {})[nombre_estudiante] = {"examenes": [], "tareas": []}
+        print(f"Estudiante '{nombre_estudiante}' inscrito en el curso '{curso_nombre}'.")
