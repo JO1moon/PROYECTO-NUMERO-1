@@ -48,7 +48,7 @@ class Estudiante(Usuario):
         inscripciones.setdefault(curso_nombre, []).append(nombre_estudiante)
         notas.setdefault(curso_nombre, {})[nombre_estudiante] = {"examenes": [], "tareas": []}
         print(f"Estudiante '{nombre_estudiante}' inscrito en el curso '{curso_nombre}'.")
-        
+
 class AsignarCurso(Usuario):
     def registrar_instructor():
         while True:
@@ -97,3 +97,72 @@ class AsignarCurso(Usuario):
 
         asignaciones.setdefault(instr_nombre, []).append(curso_nombre)
         print(f"Curso '{curso_nombre}' asignado al instructor '{instr_nombre}'.")
+
+class Evaluacion:
+    def examen():
+        if not cursos:
+            print("No hay cursos registrados.")
+            return
+        curso_list = list(cursos.keys())
+        for i, nombre in enumerate(curso_list, start=1):
+            print(f"{i}. {nombre}")
+        numero_curso = int(input("Seleccione el curso: ")) - 1
+        curso_nombre = curso_list[numero_curso]
+        titulo = input("Ingrese el nombre del examen: ").strip()
+        examenes.setdefault(curso_nombre, []).append(titulo)
+        print(f"Examen '{titulo}' asignado al curso '{curso_nombre}'.")
+
+    def tareas():
+        if not cursos:
+            print("No hay cursos registrados.")
+            return
+        curso_list = list(cursos.keys())
+        for i, nombre in enumerate(curso_list, start=1):
+            print(f"{i}. {nombre}")
+        numero_curso = int(input("Seleccione el curso: ")) - 1
+        curso_nombre = curso_list[numero_curso]
+        titulo = input("Ingrese el nombre de la tarea: ").strip()
+        tareas.setdefault(curso_nombre, []).append(titulo)
+        print(f"Tarea '{titulo}' asignada al curso '{curso_nombre}'.")
+
+    def calificacion():
+        if not inscripciones:
+            print("No hay estudiantes inscritos.")
+            return
+
+        curso_list = list(inscripciones.keys())
+        for i, nombre in enumerate(curso_list, start=1):
+            print(f"{i}. {nombre}")
+        numero_curso = int(input("Seleccione el curso: ")) - 1
+        curso_nombre = curso_list[numero_curso]
+
+        estudiantes_curso = inscripciones[curso_nombre]
+        print(f"Estudiantes en {curso_nombre}: {', '.join(estudiantes_curso)}")
+
+        for i in estudiantes_curso:
+            print(f"Calificando a {i}:")
+            for x in examenes.get(curso_nombre, []):
+                nota = float(input(f"Ingrese nota del examen '{x}' (0-100): "))
+                notas[curso_nombre][i]["examenes"].append(nota)
+            for y in tareas.get(curso_nombre, []):
+                nota = float(input(f"Ingrese nota de la tarea '{y}' (0-100): "))
+                notas[curso_nombre][i]["tareas"].append(nota)
+
+    def reporte():
+        if not notas:
+            print("No hay información para reportar.")
+            return
+        curso_list = list(notas.keys())
+        for i, nombre in enumerate(curso_list, start=1):
+            print(f"{i}. {nombre}")
+        numero_curso = int(input("Seleccione el curso para reporte: ")) - 1
+        curso_nombre = curso_list[numero_curso]
+
+        print(f"\nReporte del curso: {curso_nombre}")
+        estudiantes_curso = notas[curso_nombre]
+        for i, califs in estudiantes_curso.items():
+            todas = califs["examenes"] + califs["tareas"]
+            promedio = sum(todas) / len(todas) if todas else 0
+            estado = "Alto" if promedio >= 60 else "Bajo"
+            print(f"- {i}: Exámenes {califs['examenes']}, Tareas {califs['tareas']}, Promedio {promedio:.2f} ({estado})")
+
